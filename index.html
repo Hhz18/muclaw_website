@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuClaw|你的超级个人AI智能体</title>
+  <meta name="description" content="MuClaw是专为普通用户设计的AI桌面智能体（基于OpenClaw），无需编程，无需配置，用自然语言指挥AI完成任何任务。" />
+  <meta property="og:title" content="MuClaw|你的超级个人AI智能体" />
+  <meta property="og:description" content="无需编程，无需配置。MuClaw让AI真正为你所用。" />
+  <meta property="og:image" content="assets/logo-en.png" />
+  <meta name="theme-color" content="#030712" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     HEADER / NAV
+════════════════════════════════════════ -->
+<header id="site-header">
+  <div class="container nav-container">
+    <a href="#" class="nav-brand">
+      <img src="assets/logo.png" alt="MuClaw Logo" class="nav-logo" />
+      <span class="nav-wordmark">MuClaw</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features" class="nav-link">功能</a>
+      <a href="#usecases" class="nav-link">使用场景</a>
+      <a href="#mobile" class="nav-link">手机遥控</a>
+      <a href="#download" class="nav-link">下载</a>
+      <a href="https://my.feishu.cn/wiki/Ra2qwA9C3itA87kFeBxc1rUsnZe" class="nav-link" target="_blank" rel="noopener">安装教程</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#download" class="btn btn-primary">立即下载</a>
+      <button id="hamburger" class="hamburger" type="button" aria-label="打开菜单" aria-controls="mobile-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav overlay -->
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+    <a href="#features" class="nav-link">功能</a>
+    <a href="#usecases" class="nav-link">使用场景</a>
+    <a href="#mobile" class="nav-link">手机遥控</a>
+    <a href="#download" class="nav-link">下载</a>
+    <a href="https://my.feishu.cn/wiki/Ra2qwA9C3itA87kFeBxc1rUsnZe" class="nav-link" target="_blank" rel="noopener">安装教程</a>
+    <a href="#download" class="btn btn-primary mobile-nav-cta">立即下载</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="hero" class="hero-section">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-container">
+    <div class="hero-content">
+      <div class="badge fade-in-up" style="animation-delay:0.1s">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="6"/></svg>
+        v1.0.1 现已发布
+      </div>
+
+      <h1 class="hero-title fade-in-up" style="animation-delay:0.2s">
+        超级个人助理智能体<br />
+        <span class="gradient-text">使用AI完成任何事</span>
+      </h1>
+
+      <p class="hero-typewriter fade-in-up" style="animation-delay:0.3s">
+        <span id="typewriter">整理文件、处理表格、搜索信息...</span><span class="typewriter-cursor" aria-hidden="true"></span>
+      </p>
+
+      <p class="hero-subtitle fade-in-up" style="animation-delay:0.4s">
+        无需编程，无需配置。<br />MuClaw让AI真正为你所用。
+      </p>
+
+      <div class="hero-actions fade-in-up" style="animation-delay:0.5s">
+        <a href="https://github.com/ShawnSu007/muclaw1/releases/download/v0.1.0/MuClaw-1.0.1-universal.dmg" class="btn btn-primary btn-lg animate-pulse-glow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          下载macOS版
+        </a>
+        <a href="https://github.com/ShawnSu007/muclaw1/releases/download/v0.1.0/MuClaw.Setup.1.0.1.exe" class="btn btn-ghost btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+          下载Windows版
+        </a>
+      </div>
+
+      <p class="hero-meta fade-in-up" style="animation-delay:0.6s">
+        基于 <a href="https://github.com/openclaw/openclaw" class="hero-meta-link" target="_blank" rel="noopener">OpenClaw</a> 开源运行时构建 · 支持macOS /Windows
+      </p>
+    </div>
+
+    <!-- App Screenshot / Mockup -->
+    <div class="hero-screenshot-wrap fade-in-up animate-float" style="animation-delay:0.35s" data-reveal="scale">
+      <div class="app-mockup">
+        <!-- Sidebar -->
+        <div class="mockup-sidebar">
+          <div class="mockup-logo">
+            <img src="assets/logo.png" alt="" />
+          </div>
+          <div class="mockup-nav-items">
+            <div class="mockup-nav-item active">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              <span>对话</span>
+            </div>
+            <div class="mockup-nav-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+              <span>模型配置</span>
+            </div>
+            <div class="mockup-nav-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+              <span>手机远程</span>
+            </div>
+            <div class="mockup-nav-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>规则设定</span>
+            </div>
+            <div class="mockup-nav-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>安全权限</span>
+            </div>
+            <div class="mockup-nav-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>定时任务</span>
+            </div>
+          </div>
+        </div>
+        <!-- Chat Area -->
+        <div class="mockup-chat">
+          <div class="mockup-chat-header">
+            <span>主对话</span>
+            <div class="mockup-tab-add">+</div>
+          </div>
+          <div class="mockup-messages">
+            <div class="mockup-msg user">帮我归类整理一下桌面的文件夹和文件</div>
+            <div class="mockup-msg-meta">正在扫描桌面文件...</div>
+            <div class="mockup-msg ai">已完成整理！将 47 个文件分类到「图片」「文档」「下载」「项目」4 个文件夹中。</div>
+            <div class="mockup-msg user">帮我总结这份 30 页的 PDF，提取所有关键待办事项</div>
+            <div class="mockup-msg-meta">正在读取 PDF...</div>
+          </div>
+          <div class="mockup-input">
+            <span>输入消息...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FEATURES
+════════════════════════════════════════ -->
+<section id="features" class="alt-bg">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-reveal>特色功能</div>
+      <h2 class="section-title" data-reveal data-delay="1">专为普通用户设计的超级AI助手</h2>
+      <p class="section-subtitle" data-reveal data-delay="2">无论是文件处理、日常办公还是定时任务，MuClaw 都能用自然语言轻松完成。</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Card 1 -->
+      <div class="card-glass feature-card" data-reveal data-delay="1">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="card-title">自然对话操控</div>
+        <div class="card-desc">用日常语言指挥AI完成超复杂任务，无需任何命令行或代码知识。说出你的需求，AI 即刻行动。</div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card-glass feature-card" data-reveal data-delay="2">
+        <div class="icon-badge cyan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="card-title">安全权限控制</div>
+        <div class="card-desc">精细管理 AI 可访问的文件和文件夹，完全掌控 AI 的操作边界。你的数据，始终在你掌控之中。</div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card-glass feature-card" data-reveal data-delay="3">
+        <div class="icon-badge purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        </div>
+        <div class="card-title">多模型自由切换</div>
+        <div class="card-desc">支持 OpenAI、Anthropic、DeepSeek、通义千问、Kimi 等 20+ 国内外主流 AI 提供商，按需切换最优模型。</div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card-glass feature-card" data-reveal data-delay="1">
+        <div class="icon-badge teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <div class="card-title">手机远程操控</div>
+        <div class="card-desc">配套「爪聊」App，扫码即连，随时随地用手机与桌面 AI 对话。支持语音消息自动转文字。</div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card-glass feature-card" data-reveal data-delay="2">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div class="card-title">技能商店扩展</div>
+        <div class="card-desc">一键安装社区技能，让 AI 掌握更多专属能力。持续扩展你的 AI 助手，满足各种个性化需求。</div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card-glass feature-card" data-reveal data-delay="3">
+        <div class="icon-badge cyan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="card-title">定时任务自动化</div>
+        <div class="card-desc">设置定时任务，让 AI 在指定时间自动执行重复工作。价格监控、定期报告，解放你的双手。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     USE CASES
+════════════════════════════════════════ -->
+<section id="usecases">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-reveal>使用场景</div>
+      <h2 class="section-title" data-reveal data-delay="1">试试这样说</h2>
+      <p class="section-subtitle" data-reveal data-delay="2">以下是用户正在用 MuClaw 完成的真实任务</p>
+    </div>
+
+    <div class="usecase-layout" data-reveal>
+      <!-- Tabs -->
+      <div class="usecase-tabs" role="tablist" aria-label="使用场景">
+        <button class="usecase-tab" role="tab" aria-selected="true" aria-controls="panel-0">
+          <span class="tab-icon">📁</span>
+          <span>文件整理</span>
+        </button>
+        <button class="usecase-tab" role="tab" aria-selected="false" aria-controls="panel-1">
+          <span class="tab-icon">📊</span>
+          <span>Excel 整理</span>
+        </button>
+        <button class="usecase-tab" role="tab" aria-selected="false" aria-controls="panel-2">
+          <span class="tab-icon">🔍</span>
+          <span>网络搜索</span>
+        </button>
+        <button class="usecase-tab" role="tab" aria-selected="false" aria-controls="panel-3">
+          <span class="tab-icon">🛒</span>
+          <span>购物选购</span>
+        </button>
+        <button class="usecase-tab" role="tab" aria-selected="false" aria-controls="panel-4">
+          <span class="tab-icon">📄</span>
+          <span>PDF 总结</span>
+        </button>
+        <button class="usecase-tab" role="tab" aria-selected="false" aria-controls="panel-5">
+          <span class="tab-icon">🔔</span>
+          <span>价格监控</span>
+        </button>
+      </div>
+
+      <!-- Panels -->
+      <div class="usecase-panels">
+        <div class="usecase-panel active" id="panel-0" role="tabpanel">
+          <div class="chat-mockup">
+            <div class="chat-header"><span class="chat-dot"></span>主对话</div>
+            <div class="chat-body">
+              <div class="chat-bubble user">帮我归类整理一下桌面的文件夹和文件</div>
+              <div class="chat-tool-call">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                正在扫描桌面文件...
+              </div>
+              <div class="chat-bubble ai">已完成！将 47 个文件整理到「图片」「文档」「下载」「项目」4 个文件夹中。桌面现在清爽多了！</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="usecase-panel" id="panel-1" role="tabpanel">
+          <div class="chat-mockup">
+            <div class="chat-header"><span class="chat-dot"></span>主对话</div>
+            <div class="chat-body">
+              <div class="chat-bubble user">我有一张 Excel 的电话号码列格式很乱，帮我排版整齐</div>
+              <div class="chat-tool-call">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                正在读取 Excel 文件...
+              </div>
+              <div class="chat-bubble ai">已处理完成！共修正 238 条电话号码，统一格式为 1xx-xxxx-xxxx，文件已保存。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="usecase-panel" id="panel-2" role="tabpanel">
+          <div class="chat-mockup">
+            <div class="chat-header"><span class="chat-dot"></span>主对话</div>
+            <div class="chat-body">
+              <div class="chat-bubble user">搜索附近的钢琴琴行，整理 20 个琴行的资料、手机号和课时费给我</div>
+              <div class="chat-tool-call">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                正在搜索并提取联系信息...
+              </div>
+              <div class="chat-bubble ai">已整理 20 家琴行信息，包含名称、地址、联系电话和课时费，已导出为 Excel 表格。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="usecase-panel" id="panel-3" role="tabpanel">
+          <div class="chat-mockup">
+            <div class="chat-header"><span class="chat-dot"></span>主对话</div>
+            <div class="chat-body">
+              <div class="chat-bubble user">帮我在网上选购一款高性价比的动圈麦克风，我直播唱歌用</div>
+              <div class="chat-tool-call">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                正在对比各平台商品...
+              </div>
+              <div class="chat-bubble ai">为你推荐 5 款性价比麦克风，综合考虑音质、价格和用户评价。首选：铁三角 AT2020，音色温暖适合唱歌，现价 ¥699。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="usecase-panel" id="panel-4" role="tabpanel">
+          <div class="chat-mockup">
+            <div class="chat-header"><span class="chat-dot"></span>主对话</div>
+            <div class="chat-body">
+              <div class="chat-bubble user">帮我总结这份 30 页的 PDF，提取所有关键待办事项</div>
+              <div class="chat-tool-call">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                正在解析 PDF 内容...
+              </div>
+              <div class="chat-bubble ai">文档摘要已完成！核心结论 3 点，待办事项 8 项（含截止日期），已按优先级排序。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="usecase-panel" id="panel-5" role="tabpanel">
+          <div class="chat-mockup">
+            <div class="chat-header"><span class="chat-dot"></span>主对话</div>
+            <div class="chat-body">
+              <div class="chat-bubble user">监控这个网页，价格低于 50 元时通知我</div>
+              <div class="chat-tool-call">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                正在设置定时监控任务...
+              </div>
+              <div class="chat-bubble ai">监控任务已创建！每小时检查一次价格，当价格低于 ¥50 时，我会立即通知你。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     MOBILE / MuClaw
+════════════════════════════════════════ -->
+<section id="mobile" class="alt-bg">
+  <div class="mobile-glow" aria-hidden="true"></div>
+  <div class="container grid-2">
+    <div class="mobile-phone-wrap" data-reveal="left">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <img src="assets/gzh_qr.jpg" alt="扫码关注公众号" class="phone-qr" />
+          <p class="phone-qr-hint">扫码关注公众号获取最新动态</p>
+        </div>
+        <div class="phone-home-bar"></div>
+      </div>
+    </div>
+
+    <div class="mobile-content" data-reveal="right">
+      <div class="section-label" style="text-align:left">手机伴侣</div>
+      <h2 class="section-title" style="text-align:left;margin-top:12px">
+        MuClaw<br /><span class="gradient-text">让你的 AI 随手可控</span>
+      </h2>
+      <p class="section-subtitle" style="text-align:left;max-width:none;margin:0">
+        通过您常用的手机App手机，一连即通，把桌面 AI 装进掌心。无论你在办公室、路上还是会议间隙，都能随时唤起 AI，继续你的任务与对话。
+      </p>
+
+      <div class="mobile-features">
+        <div class="mobile-feature-item">
+          <div class="mobile-feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <div>
+            <div class="mobile-feature-title">随身连接</div>
+            <div class="mobile-feature-desc">把 OpenClaw 装进手机里，一连即通，让手机快速连接桌面端，不受地点限制。离开电脑，也能随时唤起你的 AI 员工。</div>
+          </div>
+        </div>
+        <div class="mobile-feature-item">
+          <div class="mobile-feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+          </div>
+          <div>
+            <div class="mobile-feature-title">多端同步</div>
+            <div class="mobile-feature-desc">手机电脑，始终同一个 AI，不必在不同设备间重复开始。MuClaw共享同一会话与任务状态，电脑上进行到一半，手机上继续处理，保持任务连续性。</div>
+          </div>
+        </div>
+        <div class="mobile-feature-item">
+          <div class="mobile-feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div>
+            <div class="mobile-feature-title">长程记忆</div>
+            <div class="mobile-feature-desc">记住你的上下文，也记住你的习惯，MuClaw连接的不只是一次对话，而是同一个持续工作的OpenClaw。任务背景、历史记录、沟通语境都能延续，减少重复说明。
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PROVIDERS TICKER
+════════════════════════════════════════ -->
+<section id="providers" class="providers-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-reveal>模型生态</div>
+      <h2 class="section-title" data-reveal data-delay="1">接入 20+ 主流 AI 提供商</h2>
+      <p class="section-subtitle" data-reveal data-delay="2">无缝切换，按需选择最优模型</p>
+    </div>
+  </div>
+
+  <div class="ticker-wrapper" data-reveal>
+    <div class="ticker-track">
+      <!-- First set -->
+      <span class="ticker-item">OpenAI</span>
+      <span class="ticker-item">Anthropic</span>
+      <span class="ticker-item">Google Gemini</span>
+      <span class="ticker-item">DeepSeek</span>
+      <span class="ticker-item">通义千问</span>
+      <span class="ticker-item">Kimi</span>
+      <span class="ticker-item">智谱 GLM</span>
+      <span class="ticker-item">豆包</span>
+      <span class="ticker-item">Groq</span>
+      <span class="ticker-item">Mistral</span>
+      <span class="ticker-item">xAI Grok</span>
+      <span class="ticker-item">OpenRouter</span>
+      <span class="ticker-item">MiniMax</span>
+      <span class="ticker-item">Ollama 本地</span>
+      <span class="ticker-item">Amazon Bedrock</span>
+      <span class="ticker-item">NVIDIA NIM</span>
+      <span class="ticker-item">百度文心</span>
+      <span class="ticker-item">讯飞星火</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item">OpenAI</span>
+      <span class="ticker-item">Anthropic</span>
+      <span class="ticker-item">Google Gemini</span>
+      <span class="ticker-item">DeepSeek</span>
+      <span class="ticker-item">通义千问</span>
+      <span class="ticker-item">Kimi</span>
+      <span class="ticker-item">智谱 GLM</span>
+      <span class="ticker-item">豆包</span>
+      <span class="ticker-item">Groq</span>
+      <span class="ticker-item">Mistral</span>
+      <span class="ticker-item">xAI Grok</span>
+      <span class="ticker-item">OpenRouter</span>
+      <span class="ticker-item">MiniMax</span>
+      <span class="ticker-item">Ollama 本地</span>
+      <span class="ticker-item">Amazon Bedrock</span>
+      <span class="ticker-item">NVIDIA NIM</span>
+      <span class="ticker-item">百度文心</span>
+      <span class="ticker-item">讯飞星火</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     DOWNLOAD CTA
+════════════════════════════════════════ -->
+<section id="download" class="download-section alt-bg">
+  <div class="download-glow" aria-hidden="true"></div>
+  <div class="container download-container">
+    <div class="section-label" data-reveal>免费下载</div>
+    <h2 class="section-title" data-reveal data-delay="1" style="margin-top:12px">
+      立即体验 MuClaw
+    </h2>
+    <p class="section-subtitle" data-reveal data-delay="2">
+      开箱即用，3分钟配置完成。<br />让AI真正成为你的得力助手。
+    </p>
+
+    <div class="download-buttons" data-reveal data-delay="3">
+      <a href="https://github.com/ShawnSu007/muclaw1/releases/download/v0.1.0/MuClaw-1.0.1-universal.dmg" class="btn btn-primary btn-lg download-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        下载macOS版
+        <span class="download-sub">Universal (Apple M / Intel)</span>
+      </a>
+      <a href="https://github.com/ShawnSu007/muclaw1/releases/download/v0.1.0/MuClaw.Setup.1.0.1.exe" class="btn btn-ghost btn-lg download-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+        下载Windows版
+        <span class="download-sub">安装版.exe</span>
+      </a>
+    </div>
+
+    <a href="https://my.feishu.cn/wiki/Ra2qwA9C3itA87kFeBxc1rUsnZe" target="_blank" rel="noopener" class="install-guide-card" data-reveal data-delay="4">
+      <div class="install-guide-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="install-guide-text">
+        <span class="install-guide-title">查看安装教程</span>
+        <span class="install-guide-desc">图文详解配置步骤，3 分钟上手 MuClaw →</span>
+      </div>
+    </a>
+
+    <p class="download-meta" data-reveal data-delay="5">
+      当前版本 <strong>v1.0.1</strong> · 支持 macOS 12+ 及 Windows 10/11
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="assets/logo.png" alt="MuClaw" class="footer-logo" />
+        <span class="footer-wordmark">MuClaw</span>
+      </div>
+      <p class="footer-tagline">使用AI完成任何事。</p>
+      <p class="footer-sub">基于OpenClaw开源运行时构建</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-title">产品</div>
+        <a href="#features">功能介绍</a>
+        <a href="#usecases">使用场景</a>
+        <a href="#providers">支持的模型</a>
+        <a href="#download">立即下载</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">社区</div>
+        <a href="#mobile">产品</a>
+        <a href="#" target="_blank" rel="noopener">技术</a>
+      </div>
+    </div>
+
+    <div class="footer-community">
+      <div class="footer-col-title">加入社区</div>
+      <div class="footer-qr-wrap">
+        <img src="assets/gzh_qr.jpg" alt="公众号二维码" class="footer-qr" />
+      </div>
+      <p class="footer-qr-hint">扫码关注公众号<br />获取最新动态与技术支持</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© 2026 MuClaw. All rights reserved.</span>
+      <span>基于 <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">OpenClaw</a> 开源项目构建</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/typewriter.js"></script>
+<script src="js/carousel.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
